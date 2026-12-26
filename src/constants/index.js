@@ -117,7 +117,7 @@ export const EXPERIENCES = [
   },
 ];
 
-// The featured data engineering project shown at the top of Projects.
+// The featured data engineering project shown at the top of Projects.s
 // TODO: set `link` to the project's GitHub repo URL once it's public.
 export const FEATURED_PROJECT = {
   title: "NL Energy Lakehouse",
@@ -224,7 +224,7 @@ export const CERTIFICATIONS = [
 
 export const CONTACT = {
   location: "Netherlands | India (Open to relocation in any city in the Netherlands and India)",
-  numbers: ["+44 7407 842367","+91 9773861502"],
+  numbers: ["+31 684209600","+91 9773861502"],
   email: "yashrajsingh.nl@gmail.com",
 };
 
