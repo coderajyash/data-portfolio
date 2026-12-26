@@ -22,7 +22,7 @@ export const ABOUT = [
 
 export const ABOUT_FACTS = [
   { label: "Focus", value: "Data & analytics engineering" },
-  { label: "Core stack", value: "Python · SQL · Databricks · Power BI" },
+  { label: "Core stack", value: "Python · SQL · Databricks · PySpark" },
   { label: "Location", value: "Amsterdam, Netherlands" },
   { label: "Education", value: "MSc Computer Science (Merit), QMUL" },
 ];
