@@ -17,7 +17,7 @@ export const ABOUT_STAGES = ["Messy sources", "Ingest", "Clean", "Model", "Trust
 
 export const ABOUT = [
   "I like the moment when messy data starts to make sense. I'm a data and analytics engineer in Amsterdam, and I build the pipelines and data models that get it there, using Python, SQL, PySpark and Databricks.",
-  "At IndiaMART, a B2B marketplace with 100M+ quarterly visits, I used Python to collect 500,000+ bilingual records for the search models, worked on a cache that cut search latency by about 40%, and built a self-service tool that saved 4 teams about 10 hours of manual work a week. Since then I've traced member churn at Gold's Gym UK and audited 150+ AI-generated data analysis and engineering deliverables at Outlier AI and Mercor.",
+  "At IndiaMART, a B2B marketplace with 10M+ quarterly visits, I used Python to collect 500,000+ bilingual records for the search models, worked on a cache that cut search latency by about 40%, and built a self-service tool that saved 4 teams about 10 hours of manual work a week. Since then I've traced member churn at Gold's Gym UK and audited 150+ AI-generated data analysis and engineering deliverables at Outlier AI and Mercor.",
   "The project I'd show you first starts with a simple question: what makes electricity cheap or expensive in the Netherlands? I built a daily Databricks pipeline to find out, and the greenest days turned out about 37% cheaper than the least green. I've also built a RAG app that answers questions about long PDFs while every file stays on your own machine. Both are below, with the code on GitHub.",
 ];
 
