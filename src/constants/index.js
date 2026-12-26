@@ -16,8 +16,9 @@ export const PROFILE = {
 export const ABOUT_STAGES = ["Messy sources", "Ingest", "Clean", "Model", "Trusted insight"];
 
 export const ABOUT = [
-  "I'm a data and analytics engineer based in Amsterdam. At IndiaMART, an online B2B marketplace with 100M+ quarterly visits, I spent 18 months on Python ETL and search data. I scraped 500,000+ bilingual records from PDFs, dictionaries and articles, and merged 3 source formats into one training schema for the search team's models. I also built a self-service React and Flask tool that replaced manual audit-data requests for 4 teams.",
-  "Since then I've analysed member churn at Gold's Gym UK and spent 15 months reviewing AI-generated SQL, PySpark and data analysis at Outlier AI and Mercor. My main project is the NL Energy Lakehouse, a daily Databricks pipeline that turns Dutch electricity data into a tested star schema for a Power BI report. I use Claude Code to write and review code for data work.",
+  "I like the moment when messy data starts to make sense. I'm a data and analytics engineer in Amsterdam, and I build the pipelines and data models that get it there, using Python, SQL, PySpark and Databricks.",
+  "At IndiaMART, a B2B marketplace with 100M+ quarterly visits, I used Python to collect 500,000+ bilingual records for the search models, worked on a cache that cut search latency by about 40%, and built a self-service tool that saved 4 teams about 10 hours of manual work a week. Since then I've traced member churn at Gold's Gym UK and audited 150+ AI-generated data analysis and engineering deliverables at Outlier AI and Mercor.",
+  "The project I'd show you first starts with a simple question: what makes electricity cheap or expensive in the Netherlands? I built a daily Databricks pipeline to find out, and the greenest days turned out about 37% cheaper than the least green. I've also built a RAG app that answers questions about long PDFs while every file stays on your own machine. Both are below, with the code on GitHub.",
 ];
 
 export const ABOUT_FACTS = [
