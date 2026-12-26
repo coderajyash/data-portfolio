@@ -5,10 +5,10 @@
 export const PROFILE = {
   name: "Yash Raj Singh",
   role: "Data & Analytics Engineer",
-  availability: "Open to Work in India & Netherlands(No Sponsorship required)",
+  availability: "Open to work in the Netherlands & India (no sponsorship required)",
   github: "https://github.com/coderajyash",
   linkedin: "https://www.linkedin.com/in/yashrajsingh15",
-  // Served from /public — replace the PDF there to update it.
+  // Served from /public. Replace the PDF there to update it.
   resume: "/Yash-Raj-Singh-Resume.pdf",
 };
 
@@ -16,171 +16,246 @@ export const PROFILE = {
 export const ABOUT_STAGES = ["Messy sources", "Ingest", "Clean", "Model", "Trusted insight"];
 
 export const ABOUT = [
-  "I'm a data and analytics engineer. At IndiaMART, India's largest online B2B marketplace, I built the training datasets behind the search team's NLP models: I wrote scrapers to collect text from PDF documents, online dictionaries and articles, then cleaned and standardised it with Python and PySpark so the models trained on consistent, reliable data.",
-  "I also built a self-service tool for audit data delivery, a small React and Flask app that let other teams run our query-correction models and retrieve the results themselves, replacing a manual request process handled by my team. Currently, I’m building end-to-end data projects on Databricks: medallion pipelines in PySpark, star-schema models for reporting, and AI coding tools to speed up writing and reviewing the code.",
+  "I'm a data and analytics engineer based in Amsterdam. At IndiaMART, an online B2B marketplace with 100M+ quarterly visits, I spent 18 months on Python ETL and search data. I scraped 500,000+ bilingual records from PDFs, dictionaries and articles, and merged 3 source formats into one training schema for the search team's models. I also built a self-service React and Flask tool that replaced manual audit-data requests for 4 teams.",
+  "Since then I've analysed member churn at Gold's Gym UK and spent 15 months reviewing AI-generated SQL, PySpark and data analysis at Outlier AI and Mercor. My main project is the NL Energy Lakehouse, a daily Databricks pipeline that turns Dutch electricity data into a tested star schema for a Power BI report. I use Claude Code to write and review code for data work.",
 ];
 
 export const ABOUT_FACTS = [
   { label: "Focus", value: "Data & analytics engineering" },
-  { label: "Core stack", value: "Python · SQL · Databricks" },
-  { label: "Location", value: "Netherlands · India" },
+  { label: "Core stack", value: "Python · SQL · Databricks · Power BI" },
+  { label: "Location", value: "Amsterdam, Netherlands" },
   { label: "Education", value: "MSc Computer Science (Merit), QMUL" },
 ];
 
 // Toolkit, grouped the way data hiring managers scan for it.
+// Seven groups fill the desktop grid exactly (the featured one is double width).
 export const SKILL_GROUPS = [
   {
     title: "Data engineering",
     blurb: "Batch pipelines on Spark with a bronze, silver and gold layout.",
     featured: true,
     skills: [
-      "SQL",
+      "Azure Databricks",
       "PySpark",
       "Spark SQL",
       "Delta Lake",
-      "ETL / ELT",
       "Medallion architecture",
-      "Incremental loading",
-      "Azure Databricks",
+      "ETL / ELT",
+      "Incremental loading (Delta MERGE)",
+      "Lakeflow Jobs",
+      "Unity Catalog",
     ],
   },
   {
-    title: "Analytics engineering",
+    title: "Analytics engineering & BI",
     blurb: "Modelling data people can query and trust.",
-    skills: ["Star schema modelling", "SQL transformations", "Databricks SQL", "Power BI", "Excel"],
+    skills: [
+      "Star schema modelling",
+      "Fact & dimension tables",
+      "SQL transformations",
+      "Databricks SQL",
+      "Power BI",
+      "Excel",
+      "Google Analytics",
+    ],
   },
   {
-    title: "Orchestration & quality",
+    title: "Data quality & CI",
     blurb: "Scheduled, tested, version-controlled.",
-    skills: ["Lakeflow Jobs", "GitHub Actions", "Asset Bundles", "SQL data tests", "Git"],
+    skills: ["SQL data tests", "Job failure alerts", "Kibana", "pytest", "Ruff", "GitHub Actions", "Git"],
   },
   {
-    title: "Python for data",
-    blurb: "Cleaning, scraping and wrangling at scale.",
-    skills: ["Pandas", "NumPy", "BeautifulSoup", "Selenium", "REST APIs", "Data cleaning"],
+    title: "Programming & integration",
+    blurb: "Collecting, cleaning and reshaping data.",
+    skills: [
+      "Python",
+      "SQL (CTEs, window functions)",
+      "Pandas",
+      "NumPy",
+      "REST APIs",
+      "BeautifulSoup",
+      "Selenium",
+      "Schema mapping",
+    ],
   },
   {
-    title: "AI-assisted development",
-    blurb: "Using AI to write and review data code faster.",
-    skills: ["Claude Code", "AI-assisted SQL & PySpark", "LLM output evaluation", "RAG", "LangChain", "Hugging Face", "Qdrant", "Ollama"],
+    title: "Generative AI & LLMs",
+    blurb: "Local RAG, LLM evaluation and AI-assisted coding.",
+    skills: [
+      "RAG",
+      "LangChain",
+      "Qdrant",
+      "Hugging Face",
+      "Semantic search",
+      "Ollama",
+      "LLM evaluation",
+      "RLHF",
+      "Claude Code",
+    ],
   },
   {
-    title: "Machine learning",
-    blurb: "From features to evaluated models.",
-    skills: ["Scikit-learn", "Regression", "Classification", "Feature engineering", "NER", "Model evaluation"],
+    title: "Machine learning & NLP",
+    blurb: "From training data to evaluated models.",
+    skills: ["scikit-learn", "PyTorch", "spaCy (NER)", "Text classification", "TF-IDF", "FP-Growth", "Model evaluation"],
   },
   {
-    title: "Databases & cloud",
-    blurb: "Where the data lives.",
-    skills: ["Microsoft Azure", "PostgreSQL", "Cassandra", "Elasticsearch", "Docker"],
+    title: "Databases, cloud & tools",
+    blurb: "Where the data lives and what runs around it.",
+    skills: ["Cassandra", "Elasticsearch", "RabbitMQ", "AWS (EC2, S3)", "Snowflake (course)", "Docker", "Flask", "FastAPI"],
   },
 ];
 
 export const EXPERIENCES = [
   {
-    year: "May 2026 – Present",
-    role: "AI Model Evaluator",
-    company: "Mercor",
+    year: "Jul 2025 – Oct 2026",
+    role: "AI Model Evaluator, Data Analysis & Engineering",
+    company: "Outlier AI & Mercor",
     location: "Contract · Remote",
     points: [
-      "Evaluate AI-generated slide decks for data-analyst and data-engineering tasks, checking that charts, figures and conclusions are supported by the underlying data and clearly explained for a business audience.",
-      "Score model responses against detailed rubrics and write up failures such as factual errors, flawed reasoning and ignored instructions; these judgements feed training and evaluation datasets.",
-      "Reviewed 100+ submissions to date.",
+      "Audited 150+ AI-generated data analysis and engineering deliverables by tracing each figure and conclusion back to its source.",
+      "Flagged logic errors, slow queries and missed edge cases in AI-generated SQL and PySpark code through written reviews used to train the models.",
+      "Ranked LLM answers on logic, accuracy and relevance against scoring rubrics for use as RLHF training data.",
+      "Wrote Python coding and debugging tasks with worked answers, which were used to train generative AI models.",
     ],
-    technologies: ["Data analysis review", "LLM evaluation", "Rubric scoring"],
+    technologies: ["SQL", "PySpark", "Python", "LLM evaluation", "RLHF"],
   },
   {
-    year: "Jul 2025 – Apr 2026",
-    role: "AI Model Evaluator",
-    company: "Outlier AI",
-    location: "Contract · Remote",
+    year: "Sep 2024 – Feb 2025",
+    role: "Customer Analyst",
+    company: "Gold's Gym UK",
+    location: "London, UK",
     points: [
-      "Reviewed AI-generated slides and written answers for data-analysis and engineering tasks for accuracy, sound reasoning and instruction-following, across 50+ tasks.",
-      "Applied detailed scoring rubrics consistently, so my marks matched other reviewers on the same work.",
+      "Traced member churn in cancellation data with Excel PivotTables and VLOOKUP, which showed the factors behind drop-off.",
+      "Analysed membership sign-ups and retention in Excel and Power BI, so customer acquisition could be tracked.",
+      "Cleaned and analysed point-of-sale data to plan staffing and menu changes for the gym's peak hours.",
     ],
-    technologies: ["SQL & Python review", "LLM evaluation", "Quality assurance"],
+    technologies: ["Power BI", "Excel", "Churn analysis", "Retention analysis"],
   },
   {
     year: "Mar 2022 – Sep 2023",
     role: "Software Engineer, Big Data",
     company: "IndiaMART",
-    location: "Delhi, India",
+    location: "Noida, India",
     highlight: "Named a Top Performer for the year",
     points: [
-           "Built training datasets for the search team's NLP models, writing Python scrapers (BeautifulSoup, Selenium) to collect 500,000+ bilingual records from PDF documents, online dictionaries and articles.",
-      "Cleaned and normalised raw search queries with Python and PySpark, handling Hinglish, transliterated and misspelt text and removing duplicates, so the query classification model received consistent, accurate data.",
-      "Automated audit data delivery with a self-service React and Flask tool, so other teams could run the query-correction models and retrieve results directly, with no manual work from the team.",
-      "Analysed buyer search data with Pandas and Spark SQL to find problem areas such as zero-result searches.",
-      "Worked on a caching layer (RabbitMQ, Cassandra) for frequently classified queries that cut search response times by about 40%.",
+      "Merged data from 3 source formats with mismatched schemas into one training schema for the search models by writing Python ETL scripts for field mapping and type normalisation.",
+      "Collected 500,000+ bilingual records from PDFs, dictionaries and articles with BeautifulSoup and Selenium as training data for the search query-correction models.",
+      "Cleaned Hinglish, transliterated and misspelt search queries in Python, so the query classifier trained on consistent text.",
+      "Replaced manual audit-data requests with a self-service React and Flask tool used by 4 teams, which saved about 10 hours of manual work a week.",
+      "Worked with Cassandra and RabbitMQ to implement a cache for frequently classified search queries, which cut search latency by about 40% on a marketplace with 100M+ quarterly visits.",
+      "Designed and deployed a transformer-based query-intent model for product search, which raised click-through rate by 12%.",
+      "Analysed product search data from several sources in Google Analytics to find problem areas such as zero-result searches.",
+      "Monitored query volumes, error rates and response times in 5 Kibana dashboards, which were used to debug search failures.",
     ],
-    technologies: ["PySpark", "Spark SQL", "Pandas", "Python", "Cassandra"],
+    technologies: [
+      "Python",
+      "Pandas",
+      "SQL",
+      "BeautifulSoup",
+      "Selenium",
+      "Cassandra",
+      "RabbitMQ",
+      "Kibana",
+      "Google Analytics",
+      "Flask",
+    ],
   },
 ];
 
-// The featured data engineering project shown at the top of Projects.s
-// TODO: set `link` to the project's GitHub repo URL once it's public.
+// The featured data engineering project shown at the top of Projects.
 export const FEATURED_PROJECT = {
   title: "NL Energy Lakehouse",
-  status: "Core pipeline live · dbt in progress",
+  status: "Core pipeline live · dbt migration next",
   category: "Data & Analytics Engineering",
   link: "https://github.com/coderajyash/nl-energy-lakehouse",
   summary:
-    "End-to-end lakehouse on Dutch electricity data: day-ahead prices, demand and generation every 15 minutes, joined with weather history, landed in Databricks and served in Power BI.",
+    "What makes electricity cheap or expensive in the Netherlands? A daily batch pipeline loads Dutch prices, demand, generation and weather since January 2025 into Databricks, models them as a star schema and feeds a Power BI report.",
   points: [
-    "Scheduled ingestion from the Energy-Charts and Open-Meteo APIs with GitHub Actions.",
-    "Bronze and silver layers in PySpark on Delta tables; gold layer as plain, reviewable SQL models.",
-    "Zero-row SQL data tests guard every gold model; CI/CD deploys jobs with Databricks Asset Bundles.",
-    "Power BI report for daily updates in the findings connected to the gold tables on Databricks.",
-    "Next up: migrating the gold layer to dbt, with further extensions in progress."
+    "Scheduled daily downloads from 2 REST APIs on GitHub Actions, with retry logic and monthly batches for an API limited to about 2 requests a minute.",
+    "Merged 915,000 power generation rows into silver Delta tables with PySpark, so each run wrote only new or changed rows.",
+    "Modelled prices, demand, generation and weather as a SQL star schema with 2 fact tables and 3 dimensions.",
+    "Wrote 6 SQL tests that stop the Databricks job on failure, which caught non-generation series before they reached the totals.",
+    "Ran Ruff and pytest on every push through GitHub Actions CI, so each change to the Python ingestion code was tested.",
+    "Found that the greenest days averaged about 37% lower prices than the least green, and that power at 19:00 cost about 3 times as much as at 13:00.",
   ],
-  flow: ["Energy-Charts + Open-Meteo APIs", "Bronze · raw Delta", "Silver · cleaned PySpark", "Gold · SQL models", "Power BI"],
-  technologies: ["Databricks", "PySpark", "Delta Lake", "SQL", "Power BI", "GitHub Actions", "LLM"],
+  flow: [
+    "Energy-Charts + Open-Meteo APIs",
+    "Bronze · raw Delta",
+    "Silver · cleaned PySpark",
+    "Gold · SQL star schema + 6 tests",
+    "Power BI",
+  ],
+  technologies: ["Databricks", "PySpark", "Delta Lake", "SQL", "Python", "GitHub Actions", "Power BI"],
 };
 
 // Set `link` to null for projects without a public page.
+// Cards show the first 3 points; the rest open with the "more" button.
 export const PROJECTS = [
   {
     title: "Formula 1 Lakehouse on Azure Databricks",
     category: "Data Engineering · Course project",
-    link: null,
+    link: "https://github.com/coderajyash/F1-Databricks",
     points: [
-      "Built a bronze, silver and gold pipeline with incremental loads into a star schema.",
-      "Orchestrated as 15+ dependent scheduled tasks.",
-      "Databricks SQL dashboards on the final gold tables.",
+      "Orchestrated 15+ dependent tasks in one Lakeflow job, so each layer ran only after its upstream tables loaded.",
+      "Combined race and sprint results into one fact table with race, driver and constructor dimensions for the SQL dashboards.",
+      "Removed duplicates and null keys from race and sprint results in PySpark, so each driver had one row per session.",
+      "Added an ingestion time and source file column to every bronze table, so each row could be traced to its raw file.",
     ],
-    technologies: ["PySpark", "Delta Lake", "Databricks SQL", "Star schema"],
+    technologies: ["PySpark", "Delta Lake", "Databricks SQL", "Lakeflow Jobs", "Star schema"],
   },
   {
-    title: "Local Document Chat: Private PDF Q&A",
+    title: "Local Document Chat: Private RAG over PDFs",
     category: "Applied AI · RAG",
     link: "https://github.com/coderajyash/RAG-pdf-chat",
     points: [
-      "Fully local retrieval-augmented generation tool that answers plain-English questions about long PDFs such as policy documents and manuals.",
-      "Answers are grounded only in retrieved document text, so sensitive data never leaves the machine and no paid API is needed.",
-      "Pipeline covers ingestion, chunking, embedding, vector search and generation with LangChain.",
+      "Built a RAG app that answers questions over long PDFs with a local Llama 3.2 model, so no document left the machine.",
+      "Indexed overlapping PDF chunks as embeddings in Qdrant, so questions matched passages by meaning, not exact words.",
+      "Limited answers to the 3 closest chunks with a system prompt, so the model could reply that the PDF holds no answer.",
+      "Split indexing and chat into separate LangChain scripts, so each PDF was indexed once and could be queried many times.",
     ],
-    technologies: ["Python", "LangChain", "Qdrant", "Ollama", "Hugging Face"],
+    technologies: ["Python", "LangChain", "Hugging Face", "Qdrant", "Ollama", "Docker"],
   },
   {
-    title: "Search Ranking for Fashion eCommerce",
-    category: "Machine Learning · MSc project",
+    title: "Search Ranking for Fashion E-commerce",
+    category: "Machine Learning · MSc dissertation",
     link: "https://github.com/coderajyash/Msc-Project",
     points: [
-      "Trained a logistic regression model on hand-built features to rank products.",
-      "Used an NER model to turn search queries into brand, category and attribute filters, so searches returned fewer but more relevant results.",
-      "Indexed and filtered products in Elasticsearch.",
+      "Trained a custom spaCy NER model on product text to extract brand names from queries, so searches could filter by brand.",
+      "Trained a logistic regression classifier for 8 product categories, which reached about 96% accuracy on held-out data.",
+      "Added both predictions to Elasticsearch queries in a Flask app, which cut the results per search by about 54% on average across 1,000 test queries.",
+      "Tagged brand names in 526,000+ product descriptions with a Python script, so the NER model needed no manual annotation.",
     ],
-    technologies: ["Python", "Scikit-learn", "NER", "Elasticsearch"],
+    technologies: ["Python", "spaCy", "scikit-learn", "Elasticsearch", "Flask"],
+  },
+  {
+    title: "UK Retail Market Basket Analysis",
+    category: "Data Analysis",
+    link: "https://github.com/coderajyash/Data-Analytics/tree/main/Data%20Science%20Project",
+    points: [
+      "Mined 500,000+ retail transactions with FP-Growth and ranked the rules by support, confidence and lift, which gave a list of product-bundling candidates.",
+      "Plotted product networks with networkx and Matplotlib, which showed the products that customers bought together.",
+    ],
+    technologies: ["Python", "Pandas", "mlxtend", "Matplotlib", "Seaborn", "networkx"],
   },
   {
     title: "AI Handwritten Maths Solver",
     category: "Applied AI",
-    link: "https://github.com/coderajyash/calc-fe",
+    link: "https://github.com/coderajyash/calc-be",
     points: [
-      "Reads hand-drawn equations from a canvas and solves them with Google's Gemini model.",
-      "Handles algebra and physics-style word problems end to end.",
+      "Built a FastAPI backend that sends drawings to the Gemini API, so users got parsed answers to handwritten equations.",
+      "Wrote a prompt that fixes the answer format as a list of dictionaries, so the backend could parse each result in Python.",
     ],
-    technologies: ["Gemini", "Python", "React"],
+    technologies: ["Python", "FastAPI", "Gemini API", "React"],
+  },
+  {
+    title: "Heart Disease Risk Prediction",
+    category: "Machine Learning · MSc project",
+    link: null,
+    points: [
+      "Cleaned and prepared a patient health dataset for model training.",
+      "Trained a deep learning model in PyTorch and tested it on held-out records, so its score came from unseen cases.",
+    ],
+    technologies: ["Python", "PyTorch"],
   },
 ];
 
@@ -220,11 +295,31 @@ export const CERTIFICATIONS = [
     link: "https://coursera.org/share/65b6c912935f854adcac6f7042e77292",
     tags: ["Regression", "Model evaluation"],
   },
+  // On the master resume, but each card opens its certificate, so these need a link first.
+  // Paste the certificate URL and uncomment. Adding all three fills a second row.
+  // {
+  //   title: "Advanced Data Engineering with Snowflake",
+  //   provider: "Coursera",
+  //   link: "",
+  //   tags: ["Snowflake", "Data pipelines"],
+  // },
+  // {
+  //   title: "Microsoft Azure Fundamentals (AZ-900) Track",
+  //    provider: "DataCamp",
+  //    link: "https://www.datacamp.com/completed/statement-of-accomplishment/track/5e0f90d3624b1f7cb3166b80d0f372c4b76d085a?utm_medium=organic_social&utm_campaign=sharewidget&utm_content=soa",
+  //   tags: ["Microsoft Azure", "Cloud concepts"],
+  //  },
+  // {
+  //   title: "Go Beyond the Numbers: Translate Data into Insights",
+  //   provider: "Google · Coursera",
+  //   link: "",
+  //   tags: ["Data visualisation", "Data storytelling"],
+  // },
 ];
 
 export const CONTACT = {
-  location: "Netherlands | India (Open to relocation in any city in the Netherlands and India)",
-  numbers: ["+31 684209600","+91 9773861502"],
+  location: "Amsterdam, Netherlands (open to relocating within the Netherlands and India)",
+  numbers: ["+31 6 84209600", "+91 9773861502"],
   email: "yashrajsingh.nl@gmail.com",
 };
 
