@@ -14,7 +14,7 @@ const Experience = () => (
     <div className="space-y-4 lg:space-y-5">
       {EXPERIENCES.map((exp, i) => (
         <Reveal key={exp.company} delay={i * 0.05}>
-          <article className="panel panel-hover grid gap-6 p-6 sm:p-8 lg:grid-cols-[20rem_1fr] lg:gap-12 lg:p-10">
+          <article className="panel panel-hover grid gap-6 p-6 sm:p-8 lg:grid-cols-[20rem_1fr] lg:gap-12 lg:p-10 2xl:grid-cols-[24rem_1fr]">
             {/* left: who / when */}
             <div className="lg:border-r lg:border-white/[0.08] lg:pr-10">
               <p className="flex items-center gap-2 text-sm text-lime">

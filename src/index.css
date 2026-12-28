@@ -7,6 +7,8 @@
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    /* Normal size up to about 2050px, then everything scales up gently on very large monitors */
+    font-size: clamp(100%, 0.78vw, 137.5%);
   }
   body {
     @apply bg-ink font-sans text-neutral-300 antialiased;
@@ -22,6 +24,11 @@
 }
 
 @layer components {
+  /* Shared page width: fills the screen, with side padding that grows with it */
+  .shell {
+    @apply mx-auto w-full max-w-[128rem] px-4 sm:px-8 lg:px-12 2xl:px-16;
+  }
+
   /* Small monospace label, as in the reference ("FASTER REVIEWS") */
   .eyebrow {
     @apply text-[0.7rem] font-medium uppercase tracking-[0.14em] text-neutral-500 sm:text-xs;

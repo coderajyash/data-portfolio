@@ -17,8 +17,8 @@ export const ABOUT_STAGES = ["Messy sources", "Ingest", "Clean", "Model", "Trust
 
 export const ABOUT = [
   "I like the moment when messy data starts to make sense. I'm a data and analytics engineer in Amsterdam, and I build the pipelines and data models that get it there, using Python, SQL, PySpark and Databricks.",
-  "At IndiaMART, a B2B marketplace with 10M+ quarterly visits, I used Python to collect 500,000+ bilingual records for the search models, worked on a cache that cut search latency by about 40%, and built a self-service tool that saved 4 teams about 10 hours of manual work a week. Since then I've traced member churn at Gold's Gym UK and audited 150+ AI-generated data analysis and engineering deliverables at Outlier AI and Mercor.",
-  "The project I'd show you first starts with a simple question: what makes electricity cheap or expensive in the Netherlands? I built a daily Databricks pipeline to find out, and the greenest days turned out about 37% cheaper than the least green. I've also built a RAG app that answers questions about long PDFs while every file stays on your own machine. Both are below, with the code on GitHub.",
+  "At IndiaMART, a B2B marketplace with 100M+ quarterly visits, I used Python to collect 500,000+ bilingual records for the search models, worked on a cache that cut search latency by about 40%, and built a self-service tool that saved 4 teams about 10 hours of manual work a week. Since then I've traced member churn at Gold's Gym UK and audited 150+ AI-generated data analysis and engineering deliverables at Outlier AI and Mercor.",
+  "The project I'd show you first starts with a simple question: what makes electricity cheap or expensive in the Netherlands? I built a daily Databricks pipeline to find out, and power at 19:00 turned out to cost about three times as much as at 13:00. When the Databricks job stopped being triggered for a month without raising an error, I added monitoring that catches it. I've also built a RAG app that answers questions about long PDFs while every file stays on your own machine. Both are below, with the code on GitHub.",
 ];
 
 export const ABOUT_FACTS = [
@@ -63,7 +63,18 @@ export const SKILL_GROUPS = [
   {
     title: "Data quality & CI",
     blurb: "Scheduled, tested, version-controlled.",
-    skills: ["SQL data tests", "Job failure alerts", "Kibana", "pytest", "Ruff", "GitHub Actions", "Git"],
+    skills: [
+      "SQL data tests",
+      "API response validation",
+      "Pipeline monitoring",
+      "Automated backfill",
+      "Job failure alerts",
+      "Kibana",
+      "pytest",
+      "Ruff",
+      "GitHub Actions",
+      "Git",
+    ],
   },
   {
     title: "Programming & integration",
@@ -166,24 +177,26 @@ export const EXPERIENCES = [
 // The featured data engineering project shown at the top of Projects.
 export const FEATURED_PROJECT = {
   title: "NL Energy Lakehouse",
-  status: "Core pipeline live · dbt migration next",
+  status: "Live · monitored daily · dbt migration next",
   category: "Data & Analytics Engineering",
   link: "https://github.com/coderajyash/nl-energy-lakehouse",
   summary:
     "What makes electricity cheap or expensive in the Netherlands? A daily batch pipeline loads Dutch prices, demand, generation and weather since January 2025 into Databricks, models them as a star schema and feeds a Power BI report.",
   points: [
-    "Scheduled daily downloads from 2 REST APIs on GitHub Actions, with retry logic and monthly batches for an API limited to about 2 requests a minute.",
+    "Scheduled daily downloads from 2 REST APIs on GitHub Actions, with up to 5 attempts per call and a check on every response, so an outage at one source does not stop the other.",
     "Merged 915,000 power generation rows into silver Delta tables with PySpark, so each run wrote only new or changed rows.",
     "Modelled prices, demand, generation and weather as a SQL star schema with 2 fact tables and 3 dimensions.",
-    "Wrote 6 SQL tests that stop the Databricks job on failure, which caught non-generation series before they reached the totals.",
-    "Ran Ruff and pytest on every push through GitHub Actions CI, so each change to the Python ingestion code was tested.",
-    "Found that the greenest days averaged about 37% lower prices than the least green, and that power at 19:00 cost about 3 times as much as at 13:00.",
+    "Wrote 8 SQL data checks, 6 that stop the Databricks job and 2 that only warn, which caught non-generation series before they reached the totals.",
+    "Found that the Databricks job had not been triggered for a month without any error, and added a daily watchdog on GitHub Actions that raises an alert if no run starts within 30 hours.",
+    "Built a weekly repair job that finds days with missing prices or demand in the last 90 days and downloads them again, so gaps no longer need a manual search.",
+    "Ran Ruff and 11 pytest tests on every push through GitHub Actions CI, including simulated API outages and broken responses.",
+    "Found that power at 19:00 cost about 3 times as much as at 13:00, and that the greenest days averaged about 37% lower prices than the least green (data to 13 November 2026).",
   ],
   flow: [
     "Energy-Charts + Open-Meteo APIs",
     "Bronze · raw Delta",
     "Silver · cleaned PySpark",
-    "Gold · SQL star schema + 6 tests",
+    "Gold · SQL star schema + 8 data checks",
     "Power BI",
   ],
   technologies: ["Databricks", "PySpark", "Delta Lake", "SQL", "Python", "GitHub Actions", "Power BI"],

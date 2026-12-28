@@ -4,7 +4,7 @@ import { Section, SectionHeading, Tag } from "./ui";
 
 // Mini medallion diagram shown inside the featured skills card
 const Medallion = () => (
-  <div className="mt-6 flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+  <div className="mt-6 flex flex-wrap items-center gap-2 text-xs sm:flex-nowrap sm:text-sm xl:mt-8 xl:text-base">
     {[
       { name: "Sources", cls: "border-white/15 text-neutral-300" },
       { name: "Bronze", cls: "border-[#cd7f32]/60 text-[#e0a46a]" },
@@ -12,8 +12,8 @@ const Medallion = () => (
       { name: "Gold", cls: "border-[#e6c34a]/60 text-[#f1d66b]" },
       { name: "BI", cls: "border-lime/60 text-lime" },
     ].map((step, i, arr) => (
-      <span key={step.name} className="flex items-center gap-2">
-        <span className={`rounded-lg border bg-white/[0.03] px-3.5 py-2 ${step.cls}`}>{step.name}</span>
+      <span key={step.name} className={`flex items-center gap-2 ${i < arr.length - 1 ? "sm:flex-[1.3]" : "sm:flex-1"}`}>
+        <span className={`rounded-lg border bg-white/[0.03] px-3.5 py-2 text-center sm:flex-1 sm:px-2 xl:py-4 ${step.cls}`}>{step.name}</span>
         {i < arr.length - 1 && <span className="text-neutral-600">→</span>}
       </span>
     ))}

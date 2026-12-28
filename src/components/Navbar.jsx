@@ -40,9 +40,9 @@ const Navbar = () => {
   }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4 2xl:px-10">
       <nav
-        className={`mx-auto flex max-w-[88rem] items-center justify-between rounded-full border px-3 py-2 transition-all duration-300 sm:px-4 ${
+        className={`mx-auto flex max-w-[125rem] items-center justify-between rounded-full border px-3 py-2 transition-all duration-300 sm:px-4 ${
           scrolled || open
             ? "border-white/10 bg-ink/80 shadow-card backdrop-blur-xl"
             : "border-transparent bg-transparent"
@@ -125,7 +125,7 @@ const Navbar = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.2 }}
-            className="panel mx-auto mt-2 max-w-[88rem] p-3 shadow-card lg:hidden"
+            className="panel mx-auto mt-2 max-w-[125rem] p-3 shadow-card lg:hidden"
           >
             <ul className="grid gap-1 sm:grid-cols-2">
               {NAV_LINKS.map((link, i) => (

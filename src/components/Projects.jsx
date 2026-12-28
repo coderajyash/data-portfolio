@@ -9,7 +9,7 @@ const Featured = () => {
     <Reveal>
       <article className="panel relative overflow-hidden p-6 sm:p-8 lg:p-10">
         <div className="hero-glow pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
-        <div className="relative grid gap-10 lg:grid-cols-[1.1fr_1fr]">
+        <div className="relative grid gap-10 lg:grid-cols-[1.1fr_1fr] 2xl:grid-cols-[2fr_1fr] 2xl:gap-16">
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-full bg-lime px-3 py-1 text-xs font-semibold text-ink">
@@ -21,7 +21,7 @@ const Featured = () => {
             </div>
             <h3 className="mt-5 text-3xl font-semibold leading-tight tracking-[-0.03em] text-white sm:text-4xl">{p.title}</h3>
             <p className="mt-4 text-lg leading-relaxed text-neutral-200">{p.summary}</p>
-            <ul className="mt-6 space-y-2.5">
+            <ul className="mt-6 grid gap-x-10 gap-y-2.5 2xl:grid-cols-2 2xl:gap-y-4">
               {p.points.map((pt) => (
                 <li key={pt} className="flex gap-3 text-[0.95rem] leading-relaxed text-neutral-300 lg:text-base">
                   <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-lime" aria-hidden="true" />
@@ -64,7 +64,7 @@ const Featured = () => {
               ))}
             </ol>
             <p className="mt-4 text-xs text-neutral-500 sm:text-sm">
-              Orchestrated with GitHub Actions · deployed via Databricks Asset Bundles
+              Ingestion, gap repair and watchdog on GitHub Actions · transformations in a daily Databricks job
             </p>
           </div>
         </div>
@@ -79,7 +79,7 @@ const ProjectCard = ({ project, index }) => {
   const hasMore = project.points.length > 3;
 
   return (
-    <Reveal delay={(index % 2) * 0.08} className="h-full">
+    <Reveal delay={(index % 3) * 0.08} className="h-full">
       <article className="panel panel-hover group flex h-full flex-col p-6 lg:p-8">
         <div className="flex items-start justify-between gap-4">
           <p className="eyebrow">{project.category}</p>
@@ -142,7 +142,7 @@ const Projects = () => (
       intro="Lakehouse pipelines and analytics up front, then my applied AI and machine learning projects."
     />
     <Featured />
-    <div className="mt-4 grid gap-4 md:grid-cols-2 lg:mt-5 lg:gap-5">
+    <div className="mt-4 grid gap-4 md:grid-cols-2 lg:mt-5 lg:gap-5 2xl:grid-cols-3">
       {PROJECTS.map((project, i) => (
         <ProjectCard key={project.title} project={project} index={i} />
       ))}

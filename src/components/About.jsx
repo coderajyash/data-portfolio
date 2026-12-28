@@ -63,9 +63,9 @@ const About = () => (
       aria-hidden="true"
     />
 
-    <div className="relative mx-auto flex w-full max-w-[88rem] flex-1 flex-col justify-center px-4 pb-6 pt-28 sm:px-8 sm:pt-32 lg:px-12">
+    <div className="shell relative flex flex-1 flex-col justify-center pb-6 pt-28 sm:pt-32">
       {/* phone: stacked · desktop: text | photo */}
-      <div className="grid items-center gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
+      <div className="grid items-center gap-10 lg:grid-cols-[1.6fr_1fr] lg:gap-16 2xl:grid-cols-[1.9fr_1fr] 2xl:gap-24">
         <div>
           <motion.p {...fadeUp(0.05)} className="eyebrow mb-5 flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-lime" />
@@ -75,7 +75,7 @@ const About = () => (
 
           <motion.h1
             {...fadeUp(0.12)}
-            className="text-[clamp(2.4rem,6.2vw,4.75rem)] font-semibold leading-[1.04] tracking-[-0.04em] text-white"
+            className="text-[clamp(2.4rem,6.2vw,4.75rem)] 2xl:text-[5.5rem] font-semibold leading-[1.04] tracking-[-0.04em] text-white"
           >
             {PROFILE.name}
             <span className="mt-2 block text-[0.55em] font-medium tracking-[-0.03em] text-lime">{PROFILE.role}</span>
@@ -85,7 +85,7 @@ const About = () => (
             <StatusDot /> {PROFILE.availability}
           </motion.p>
 
-          <motion.div {...fadeUp(0.28)} className="mt-7 max-w-3xl space-y-4">
+          <motion.div {...fadeUp(0.28)} className="mt-7 max-w-3xl space-y-4 xl:max-w-4xl 2xl:max-w-5xl">
             {ABOUT.map((para) => (
               <p key={para.slice(0, 24)} className="text-base leading-relaxed text-neutral-300 sm:text-lg lg:text-[1.15rem] lg:leading-relaxed">
                 {para}
@@ -103,7 +103,7 @@ const About = () => (
           </motion.div>
         </div>
 
-        <motion.div {...fadeUp(0.3)} className="w-full max-w-xs place-self-center sm:max-w-sm">
+        <motion.div {...fadeUp(0.3)} className="w-full max-w-xs place-self-center sm:max-w-sm lg:justify-self-end 2xl:max-w-[29rem]">
           <div className="panel relative overflow-hidden p-2 shadow-card">
             <img
               src={profilePic}
@@ -138,7 +138,7 @@ const About = () => (
     {/* data streams + stage labels */}
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.4, delay: 0.6 }} className="relative">
       <Streams />
-      <div className="mx-auto flex w-full max-w-[88rem] items-center justify-between px-4 pb-6 pt-3 sm:px-8 lg:px-12">
+      <div className="shell flex items-center justify-between pb-6 pt-3">
         {ABOUT_STAGES.map((stage, i) => (
           <span
             key={stage}

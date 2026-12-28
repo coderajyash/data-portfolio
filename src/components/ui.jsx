@@ -38,19 +38,19 @@ export const SectionHeading = ({ index, eyebrow, title, intro }) => (
         <span className="text-lime">{index}</span>
         <span>/ {eyebrow}</span>
       </p>
-      <h2 className="text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-white sm:text-4xl lg:text-5xl">
+      <h2 className="text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-white sm:text-4xl lg:text-5xl 2xl:text-6xl">
         <Accent text={title} />
       </h2>
     </div>
     {intro && (
-      <p className="max-w-xl text-lg leading-relaxed text-neutral-300 lg:justify-self-end lg:text-xl">{intro}</p>
+      <p className="max-w-xl text-lg leading-relaxed text-neutral-300 lg:justify-self-end lg:text-xl 2xl:max-w-2xl">{intro}</p>
     )}
   </Reveal>
 );
 
 export const Section = ({ id, children, className = "" }) => (
-  <section id={id} className={`relative py-16 sm:py-20 lg:py-24 ${className}`}>
-    <div className="mx-auto w-full max-w-[88rem] px-4 sm:px-8 lg:px-12">{children}</div>
+  <section id={id} className={`relative py-14 sm:py-16 lg:py-[4.5rem] ${className}`}>
+    <div className="shell">{children}</div>
   </section>
 );
 
